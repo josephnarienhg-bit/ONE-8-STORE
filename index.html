@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One 8 Store | Premium Luxury Footwear</title>
+    <meta name="description" content="Discover luxury, stylish, and premium footwear at One 8 Store.">
+    <!-- Favicon Placeholder -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>8</text></svg>">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header class="header" id="header">
+        <div class="nav-container">
+            <div class="nav-left">
+                <div class="hamburger" id="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <!-- Dynamic Logo -->
+                <a href="#" class="logo-link">
+                    <img src="images/logo.jpg" alt="One 8 Store Logo" class="brand-logo">
+                </a>
+            </div>
+            
+            <nav class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#shop" class="nav-link">Collections</a></li>
+                    <li><a href="#about" class="nav-link">Our Heritage</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-icons">
+                <button class="icon-btn" id="search-btn" title="Search"><i class="fas fa-search"></i></button>
+                <button class="icon-btn cart-btn" id="wishlist-btn" title="Wishlist">
+                    <i class="far fa-heart"></i>
+                    <span class="cart-badge" id="wishlist-badge" style="display: none;">0</span>
+                </button>
+                <button class="icon-btn cart-btn" id="cart-open-btn" title="Cart">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-badge" id="cart-badge">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Search Modal -->
+    <div class="search-modal" id="search-modal">
+        <div class="search-container">
+            <button class="close-btn" id="search-close"><i class="fas fa-times"></i></button>
+            <input type="text" placeholder="Search for luxury..." id="search-input">
+            <button class="search-submit"><i class="fas fa-search"></i></button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Premium Hero Section -->
+        <section class="hero" id="home">
+            <img src="images/banners/hero.jpg" alt="Premium Footwear" class="hero-img" loading="lazy" onerror="handleImageError(this, 'default')">
+            <div class="hero-content">
+                <div class="hero-logo-wrapper">
+                    <img src="images/logo.jpg" alt="One 8 Store Logo" class="hero-logo">
+                </div>
+                <h2 class="hero-subtitle">The Premium Collection</h2>
+                <h1 class="hero-title">Step Into <span class="italic gold-text">Luxury</span></h1>
+                <p class="hero-desc">Experience the pinnacle of craftsmanship. Discover our exclusive range of branded shoes, sneakers, and elegant sliders designed for the modern trailblazer.</p>
+                <div class="hero-btns">
+                    <a href="#shop" class="btn btn-primary">Explore Collection</a>
+                    <a href="#about" class="btn btn-outline-gold">Brand Story</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Indian Trust Indicators -->
+        <section class="features">
+            <div class="feature-item">
+                <i class="fas fa-truck-fast gold-text"></i>
+                <div class="feature-text">
+                    <h3>Free Delivery in India</h3>
+                    <p>On all prepaid orders</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-box-open gold-text"></i>
+                <div class="feature-text">
+                    <h3>Easy Exchanges</h3>
+                    <p>Hassle-free 7-day returns</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-shield-halved gold-text"></i>
+                <div class="feature-text">
+                    <h3>Secure Payments</h3>
+                    <p>UPI, Cards & Netbanking via Razorpay</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-gem gold-text"></i>
+                <div class="feature-text">
+                    <h3>100% Authentic</h3>
+                    <p>Premium Branded Quality</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Shop / Collections Section -->
+        <section class="shop" id="shop">
+            <div class="section-header">
+                <h2 class="section-title">Exclusive <span class="italic gold-text">Footwear</span></h2>
+                <p class="section-subtitle">Curated excellence for every occasion.</p>
+            </div>
+            
+            <div class="filter-container">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="shoes">Shoes</button>
+                <button class="filter-btn" data-filter="sneakers">Sneakers</button>
+                <button class="filter-btn" data-filter="sandals">Sandals</button>
+                <button class="filter-btn" data-filter="sliders">Sliders</button>
+                <button class="filter-btn" data-filter="slippers">Slippers</button>
+            </div>
+
+            <div class="product-grid" id="product-grid">
+                <!-- Products dynamically inserted via JS -->
+            </div>
+            
+            <div class="view-all-container">
+                <button class="btn btn-outline-gold">Load More Products</button>
+            </div>
+        </section>
+
+        <!-- Promotional Banner -->
+        <section class="promo-banner">
+            <div class="promo-content">
+                <h2>The Gold Standard</h2>
+                <p>Elevate your presence with our signature series. Crafted with precision for the discerning Indian gentleman.</p>
+                <a href="#shop" class="btn btn-primary">Shop The Look</a>
+            </div>
+        </section>
+
+        <!-- About Us / Brand Story -->
+        <section class="about" id="about">
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="images/user_uploads/img2.jpg" alt="Brand Heritage" loading="lazy">
+                </div>
+                <div class="about-content">
+                    <h2 class="section-title">The <span class="italic gold-text">One 8</span> Heritage</h2>
+                    <p>At <strong>One 8 Store</strong>, we believe that footwear is more than just an accessory—it is the foundation of your presence. Founded on the principles of uncompromising quality and timeless aesthetics, we source the finest materials to craft shoes that empower your every step.</p>
+                    <p>Designed for India, perfected for the world. From the cutting room to your closet, our dedication to excellence ensures that every pair is a masterpiece of design and comfort.</p>
+                    <a href="#" class="btn btn-outline-gold mt-4">Discover Our Craft</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Customer Reviews -->
+        <section class="testimonials">
+            <div class="section-header">
+                <h2 class="section-title">Client <span class="italic gold-text">Testimonials</span></h2>
+            </div>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="review-text">"The premium sneakers I bought are exceptional. The quality of the leather is top-notch and the delivery to Mumbai was incredibly fast."</p>
+                    <h4 class="reviewer-name">Rahul M.</h4>
+                    <span class="verified-badge"><i class="fas fa-check-circle"></i> Verified Buyer</span>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="review-text">"One 8 Store's formal shoes completely elevated my office wardrobe. Worth every rupee. Highly recommended!"</p>
+                    <h4 class="reviewer-name">Vikram S.</h4>
+                    <span class="verified-badge"><i class="fas fa-check-circle"></i> Verified Buyer</span>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="review-text">"I absolutely love their luxury sliders. Extremely comfortable for daily wear yet stylish enough for casual outings."</p>
+                    <h4 class="reviewer-name">Amit D.</h4>
+                    <span class="verified-badge"><i class="fas fa-check-circle"></i> Verified Buyer</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter -->
+        <section class="newsletter">
+            <div class="newsletter-content">
+                <h2 class="section-title">Join the <span class="italic gold-text">Inner Circle</span></h2>
+                <p>Subscribe to receive exclusive access to new releases, private sales, and style guides directly to your inbox.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <img src="images/logo.jpg" alt="One 8 Store Logo" class="brand-logo small-logo">
+                <p class="footer-desc">The ultimate destination for premium, stylish, and luxury footwear in India.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h3>Collections</h3>
+                <ul>
+                    <li><a href="#">Premium Shoes</a></li>
+                    <li><a href="#">Luxury Sneakers</a></li>
+                    <li><a href="#">Elegant Sandals</a></li>
+                    <li><a href="#">Casual Sliders</a></li>
+                    <li><a href="#">Comfort Slippers</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="#">Size Guide</a></li>
+                    <li><a href="#">Shipping Policy</a></li>
+                    <li><a href="#">Returns & Exchanges</a></li>
+                    <li><a href="#">Track Order</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-envelope"></i> support@one8store.in</p>
+                <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+                <p><i class="fas fa-map-marker-alt"></i> UB City, Vittal Mallya Rd, Bengaluru, 560001</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 One 8 Store. All rights reserved.</p>
+            <div class="payment-methods">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/e/e1/UPI-Logo-vector.svg" alt="UPI" style="height: 20px;" loading="lazy">
+                <i class="fab fa-cc-visa"></i>
+                <i class="fab fa-cc-mastercard"></i>
+                <i class="fab fa-cc-amex"></i>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-btn" id="cart-close-btn"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Cart items will be dynamically added here -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Subtotal</span>
+                <span id="cart-total-price">₹0</span>
+            </div>
+            <p class="cart-tax-note">Taxes and shipping calculated at checkout.</p>
+            <button class="btn btn-primary w-100 checkout-btn" id="open-checkout-btn">Proceed to Secure Checkout</button>
+        </div>
+    </div>
+
+    <!-- Quick View Modal -->
+    <div class="quick-view-overlay" id="quick-view-overlay">
+        <div class="quick-view-modal">
+            <button class="close-btn" id="qv-close"><i class="fas fa-times"></i></button>
+            <div class="qv-content" id="qv-content">
+                <!-- Dynamically populated -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="checkout-overlay" id="checkout-overlay">
+        <div class="checkout-modal">
+            <div class="checkout-header">
+                <h3><i class="fas fa-lock"></i> Secure Checkout</h3>
+                <button class="close-btn" id="checkout-close"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="checkout-body">
+                <div class="checkout-form-section">
+                    <h4 class="checkout-step-title">1. Delivery Address</h4>
+                    <form id="checkout-form">
+                        <div class="form-row">
+                            <input type="text" placeholder="First Name *" required>
+                            <input type="text" placeholder="Last Name *" required>
+                        </div>
+                        <div class="form-row">
+                            <input type="email" placeholder="Email Address *" required>
+                            <div class="phone-input">
+                                <span class="country-code">+91</span>
+                                <input type="tel" placeholder="Mobile Number *" pattern="[0-9]{10}" required>
+                            </div>
+                        </div>
+                        <input type="text" placeholder="Address Line 1 *" required class="w-100">
+                        <input type="text" placeholder="Apartment, suite, etc. (optional)" class="w-100">
+                        <div class="form-row">
+                            <input type="text" placeholder="PIN Code *" required>
+                            <input type="text" placeholder="City *" required>
+                        </div>
+                        <select required class="w-100 state-select">
+                            <option value="" disabled selected>Select State *</option>
+                            <option value="MH">Maharashtra</option>
+                            <option value="KA">Karnataka</option>
+                            <option value="DL">Delhi</option>
+                            <option value="TN">Tamil Nadu</option>
+                            <option value="UP">Uttar Pradesh</option>
+                            <option value="GU">Gujarat</option>
+                        </select>
+                    </form>
+
+                    <h4 class="checkout-step-title mt-4">2. Payment Method</h4>
+                    <div class="payment-options">
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="upi" checked>
+                            <span class="payment-label">UPI / QR (GPay, PhonePe, Paytm)</span>
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/e/e1/UPI-Logo-vector.svg" alt="UPI" class="pay-icon" loading="lazy">
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="card">
+                            <span class="payment-label">Credit / Debit Card</span>
+                            <div class="card-icons">
+                                <i class="fab fa-cc-visa"></i>
+                                <i class="fab fa-cc-mastercard"></i>
+                            </div>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="cod">
+                            <span class="payment-label">Cash on Delivery (COD)</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="checkout-summary">
+                    <h4>Order Summary</h4>
+                    <div id="checkout-items-preview">
+                        <!-- Items rendered here -->
+                    </div>
+                    <div class="summary-line">
+                        <span>Subtotal</span>
+                        <span id="checkout-subtotal">₹0</span>
+                    </div>
+                    <div class="summary-line">
+                        <span>Delivery</span>
+                        <span class="free-text">FREE</span>
+                    </div>
+                    <div class="summary-line total-line">
+                        <span>Total</span>
+                        <span id="checkout-total">₹0</span>
+                    </div>
+                    
+                    <div class="trust-badge-checkout">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>100% Secure Encrypted Payment via Razorpay</span>
+                    </div>
+                    
+                    <button class="btn btn-primary w-100" id="place-order-btn">Pay Now & Place Order</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Success Modal -->
+    <div class="order-success-overlay" id="order-success-overlay">
+        <div class="order-success-modal">
+            <div class="success-icon-container">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Order Confirmed!</h2>
+            <p>Thank you for shopping with One 8 Store. Your premium footwear is being prepared for dispatch.</p>
+            <p class="order-id">Order ID: <span id="success-order-id">#ORD-12345678</span></p>
+            <button class="btn btn-primary" id="continue-shopping-btn">Continue Shopping</button>
+        </div>
+    </div>
+
+    <!-- Wishlist Sidebar -->
+    <div class="cart-overlay" id="wishlist-overlay"></div>
+    <div class="cart-sidebar" id="wishlist-sidebar">
+        <div class="cart-header">
+            <h3>Your Wishlist</h3>
+            <button class="close-btn" id="wishlist-close-btn"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="wishlist-items">
+            <!-- Wishlist items dynamically added here -->
+        </div>
+    </div>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/919876543210" class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
